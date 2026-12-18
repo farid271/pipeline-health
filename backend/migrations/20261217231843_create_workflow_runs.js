@@ -1,6 +1,6 @@
 export async function up(knex) {
   await knex.schema.createTable('workflow_runs', (table) => {
-    table.bigInteger('id').primary();
+    table.bigInteger('id').notNullable();
     table.integer('run_attempt').notNullable();
     table.primary(['id', 'run_attempt']);
     table
